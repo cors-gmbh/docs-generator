@@ -522,16 +522,28 @@ async function main() {
   fs.mkdirSync(STATIC_DIR, { recursive: true });
 
   console.log(`Fetching ${bundles.length} repositories (${SKIP_FETCH ? 'reusing existing clones' : 'fresh clones'}) …`);
+  // Fetch everything before failing, so one run names every repository the token cannot read.
+  const failures = [];
   const fetched = await Promise.all(bundles.map(async (bundle) => {
     try {
       return { bundle, repoDir: await fetchRepo(bundle) };
     } catch (error) {
       const msg = `cannot fetch ${CONFIG.organization}/${bundle.repo}@${bundle.branch || CONFIG.branch}: ${(error.stderr || error.message).trim()}`;
-      if (!ALLOW_MISSING) throw new Error(msg);
+      if (!ALLOW_MISSING) {
+        failures.push(msg);
+        return null;
+      }
       warn(bundle, `${msg} (skipped)`);
       return null;
     }
   }));
+  if (failures.length) {
+    throw new Error(
+      `${failures.length} of ${bundles.length} repositories could not be fetched ` +
+        '(with a fine-grained token, "Write access to repository not granted" means the repository is not selected):\n' +
+        failures.map((f) => `  - ${f}`).join('\n'),
+    );
+  }
 
   // Phase 1: plans for every bundle, so cross-bundle links can be resolved.
   const plans = new Map();
