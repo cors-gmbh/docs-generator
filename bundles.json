@@ -140,7 +140,7 @@
       "name": "Legacy Bundles",
       "slug": "legacy-bundles",
       "category": "commercial",
-      "composer": "cors/pimcore-legacy-bundles",
+      "composer": "cors/pimcore-legacy-*-bundle",
       "visibility": "private",
       "website": "https://www.cors.gmbh/bundle-legacy",
       "description": "Pimcore legacy bundles (file explorer, glossary, newsletter, static routes, output data config, XLIFF and more) migrated to the Pimcore Studio UI.",
