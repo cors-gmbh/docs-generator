@@ -126,15 +126,9 @@ and configured `include` files are published; links to other files of private re
 
 ### Custom domain docs.cors.gmbh
 
-Until then the site is served at `https://cors-docs.<account-subdomain>.workers.dev`. To attach the domain
-(the `cors.gmbh` zone must be on the same Cloudflare account):
-
-1. In `wrangler.jsonc`, uncomment the `routes` entry
-   (`{ "pattern": "docs.cors.gmbh", "custom_domain": true }`). Wrangler then creates the DNS record and certificate
-   on the next build. Alternatively add it in the dashboard under *Workers & Pages → cors-docs → Settings →
-   Domains & Routes → Add → Custom domain*.
-2. Optionally set `"workers_dev": false` to switch off the workers.dev URL.
-3. `url` in `docusaurus.config.js` is already `https://docs.cors.gmbh` (sitemap, canonical URLs).
+The site is served at **https://docs.cors.gmbh** (custom domain of the Worker, set in the `routes` entry of
+[`wrangler.jsonc`](wrangler.jsonc)) and still at `https://cors-docs.cors-gmbh.workers.dev`. Set `"workers_dev": false`
+to switch the workers.dev URL off. `url` in `docusaurus.config.js` is `https://docs.cors.gmbh` (sitemap, canonical URLs).
 
 ## Versions
 
