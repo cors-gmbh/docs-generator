@@ -8,6 +8,7 @@
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
     "build": "docusaurus build",
+    "build:ci": "npm run collect && npm run build",
     "serve": "docusaurus serve",
     "clear": "docusaurus clear",
     "deploy": "wrangler deploy",

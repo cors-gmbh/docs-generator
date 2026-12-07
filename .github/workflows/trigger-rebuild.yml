@@ -1,0 +1,32 @@
+name: "Trigger Docs Rebuild"
+
+# Cloudflare Workers Builds is connected to this repository: it builds and deploys
+# on every push to main by itself. This workflow only covers the cases a push does
+# not: changed bundle docs (every 4 hours, or on request from a bundle repository)
+# and manual rebuilds. It calls the Workers Builds deploy hook of the cors-docs Worker.
+#
+# Bundles trigger a rebuild with:
+#   gh api repos/cors-gmbh/docs-generator/dispatches -f event_type=docs-update
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 */4 * * *'
+  repository_dispatch:
+    types: [docs-update]
+
+permissions: {}
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call the Cloudflare deploy hook
+        env:
+          DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$DEPLOY_HOOK" ]; then
+            echo "::error::Secret CLOUDFLARE_DEPLOY_HOOK is not set"
+            exit 1
+          fi
+          curl --fail-with-body --silent --show-error -X POST "$DEPLOY_HOOK"

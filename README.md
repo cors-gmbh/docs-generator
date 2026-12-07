@@ -25,7 +25,7 @@ It works like the CoreShop docs generator: the bundles keep their documentation 
      the "Development" sections describing each repository's dev harness.
    - GitHub alerts (`> [!NOTE]`) become Docusaurus admonitions.
    - Links are rewritten (see below).
-3. Docusaurus builds `build/`, and wrangler deploys it as the Worker `cors-docs` ([`wrangler.jsonc`](wrangler.jsonc)).
+3. Docusaurus builds `build/`, and Cloudflare Workers Builds deploys it as the Worker `cors-docs` ([`wrangler.jsonc`](wrangler.jsonc)).
 
 ### Link rewriting
 
@@ -95,16 +95,31 @@ npm run serve                   # http://localhost:3000
 
 ## Deployment
 
-`.github/workflows/build-and-deploy.yml` runs on push to `main`, every 4 hours, manually, and on a
-`repository_dispatch` of type `docs-update`. It collects, builds and runs `wrangler deploy`.
+The Worker `cors-docs` is connected to this repository with
+[Cloudflare Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/): Cloudflare pulls, builds and
+deploys on every push to `main`. Settings under *Workers & Pages → cors-docs → Settings → Builds*:
 
-Required repository secrets:
-
-| Secret | Purpose |
+| Setting | Value |
 | --- | --- |
-| `DOCS_GENERATOR_ACCESS_TOKEN` | GitHub token (fine-grained: *Contents: read* on all bundle repositories) used to clone them, including the private ones |
-| `CLOUDFLARE_API_TOKEN` | Cloudflare API token with *Workers Scripts: Edit* on the account (plus *Workers Routes / DNS* once the custom domain is configured from wrangler) |
-| `CLOUDFLARE_ACCOUNT_ID` | The Cloudflare account the Worker lives in |
+| Git repository | `cors-gmbh/docs-generator`, branch `main` |
+| Build command | `npm run build:ci` (collect + Docusaurus build; Workers Builds runs `npm ci` before it) |
+| Deploy command | `npx wrangler deploy` |
+| Root directory | `/` |
+| Build variable (secret) | `DOCS_GENERATOR_ACCESS_TOKEN`: GitHub token (fine-grained: *Contents: read* on all bundle repositories) used to clone them, including the private ones |
+
+Node comes from [`.node-version`](.node-version).
+
+A push to this repository is not the only reason to rebuild: the bundle docs live in the bundle repositories.
+[`.github/workflows/trigger-rebuild.yml`](.github/workflows/trigger-rebuild.yml) therefore calls a Workers Builds
+[deploy hook](https://developers.cloudflare.com/workers/ci-cd/builds/deploy-hooks/) for branch `main` every 4 hours,
+manually, and on a `repository_dispatch` of type `docs-update`, which a bundle repository can send with:
+
+```bash
+gh api repos/cors-gmbh/docs-generator/dispatches -f event_type=docs-update
+```
+
+The hook URL is stored as the repository secret `CLOUDFLARE_DEPLOY_HOOK` (create it under *Settings → Builds →
+Deploy Hooks*; the URL itself is the credential, so keep it out of the code).
 
 The site is public on purpose, although many bundle repositories are private: only the README, `docs/`
 and configured `include` files are published; links to other files of private repositories are turned into plain text.
@@ -116,7 +131,7 @@ Until then the site is served at `https://cors-docs.<account-subdomain>.workers.
 
 1. In `wrangler.jsonc`, uncomment the `routes` entry
    (`{ "pattern": "docs.cors.gmbh", "custom_domain": true }`). Wrangler then creates the DNS record and certificate
-   on the next deploy. Alternatively add it in the dashboard under *Workers & Pages → cors-docs → Settings →
+   on the next build. Alternatively add it in the dashboard under *Workers & Pages → cors-docs → Settings →
    Domains & Routes → Add → Custom domain*.
 2. Optionally set `"workers_dev": false` to switch off the workers.dev URL.
 3. `url` in `docusaurus.config.js` is already `https://docs.cors.gmbh` (sitemap, canonical URLs).
