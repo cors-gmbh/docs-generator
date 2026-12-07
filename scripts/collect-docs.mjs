@@ -12,6 +12,7 @@
 // Fetching:
 //   DOCS_GENERATOR_ACCESS_TOKEN set (CI) -> git clone over HTTPS with that token
 //   otherwise (local)                    -> gh repo clone (uses your gh login)
+//   in CI (CI / WORKERS_CI set) without the token the script stops with an error.
 //
 // Bundles with "enabled": false in bundles.json are skipped.
 //
@@ -67,6 +68,11 @@ async function fetchRepo(bundle) {
       'clone', '--quiet', '--depth', '1', '--branch', branch,
       `https://github.com/${fullName}.git`, target,
     ]);
+  } else if (process.env.CI || process.env.WORKERS_CI) {
+    throw new Error(
+      'DOCS_GENERATOR_ACCESS_TOKEN is not set. In Cloudflare Workers Builds add it under ' +
+        'Settings → Builds → Variables and secrets (GitHub token with Contents: read on the bundle repositories).',
+    );
   } else {
     await execFileAsync('gh', ['repo', 'clone', fullName, target, '--', '--quiet', '--depth', '1', '--branch', branch]);
   }
