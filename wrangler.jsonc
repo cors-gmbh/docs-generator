@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cors-docs",
+  "compatibility_date": "2026-12-01",
+  // Static site only: Cloudflare Workers Static Assets, no Worker script.
+  "assets": {
+    "directory": "./build",
+    // Docusaurus builds every page as <path>/index.html (trailingSlash: true).
+    "html_handling": "auto-trailing-slash",
+    // Unknown paths get Docusaurus' build/404.html with status 404.
+    "not_found_handling": "404-page"
+  },
+  // Until the custom domain is attached the site is served on cors-docs.<account>.workers.dev.
+  "workers_dev": true
+  // Custom domain, once DNS for cors.gmbh is on this Cloudflare account (see README):
+  // "routes": [
+  //   { "pattern": "docs.cors.gmbh", "custom_domain": true }
+  // ]
+}

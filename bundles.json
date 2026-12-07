@@ -1,0 +1,223 @@
+{
+  "$comment": "Single source of truth for the bundles on docs.cors.gmbh. Read by scripts/collect-docs.mjs (CI and local), sidebars.js and the homepage. Order here is the order in the sidebar and on the homepage. \"enabled\": false keeps a bundle configured but off the site.",
+  "organization": "cors-gmbh",
+  "branch": "2026.x",
+  "stripSections": [
+    "Development",
+    "Development harness",
+    "Frontend build",
+    "Studio frontend build",
+    "Quality tools",
+    "Project Structure"
+  ],
+  "categories": {
+    "commercial": {
+      "label": "Commercial Extensions",
+      "description": "Commercial bundles by CORS GmbH, licensed under the CORS License."
+    },
+    "open-source": {
+      "label": "Open Source Bundles",
+      "description": "Free bundles by CORS GmbH, released under the MIT license."
+    }
+  },
+  "bundles": [
+    {
+      "enabled": false,
+      "repo": "cors",
+      "name": "CORS Bundle",
+      "slug": "cors-bundle",
+      "category": "commercial",
+      "composer": "cors/cors",
+      "visibility": "private",
+      "website": "https://www.cors.gmbh/bundle-cors",
+      "description": "Cross-project conveniences for Pimcore Studio: index reconciliation, health checks, website-config Twig tag, Studio theme, class diagram, data table, batch tagging and fallback fields."
+    },
+    {
+      "repo": "pimcore-bmecat",
+      "name": "BMEcat",
+      "slug": "bmecat",
+      "category": "commercial",
+      "composer": "cors/pimcore-bmecat",
+      "visibility": "private",
+      "website": "https://www.cors.gmbh/bundle-bmecat",
+      "description": "Exports Pimcore data objects with an ETIM classification as BMEcat after the ETIM BMEcat guideline 5.0."
+    },
+    {
+      "repo": "pimcore-creative-hub",
+      "name": "Creative Hub",
+      "slug": "creative-hub",
+      "category": "commercial",
+      "composer": "cors/pimcore-creative-hub",
+      "visibility": "private",
+      "website": "https://www.cors.gmbh/bundle-hub",
+      "description": "Pimcore assets and data objects inside Adobe InDesign and Microsoft Word, plus the REST API behind the panels.",
+      "exclude": [
+        "concepts/plugin-v2.md",
+        "concepts/dynamic-flyer.*"
+      ],
+      "include": [
+        {
+          "from": "plugin/README.md",
+          "to": "plugin.md"
+        }
+      ]
+    },
+    {
+      "repo": "pimcore-creative-hub-marketing-planning",
+      "name": "Creative Hub Marketing Planning",
+      "slug": "creative-hub-marketing-planning",
+      "category": "commercial",
+      "composer": "cors/pimcore-creative-hub-marketing-planning",
+      "visibility": "private",
+      "website": "https://www.cors.gmbh/bundle-hub",
+      "description": "Marketing planning in Pimcore Studio: flyers page by page, newsletters and social media campaigns with their products. Add-on of the Creative Hub.",
+      "exclude": [
+        "concept.*"
+      ]
+    },
+    {
+      "repo": "pimcore-data-definitions",
+      "name": "Data Definitions",
+      "slug": "data-definitions",
+      "category": "commercial",
+      "composer": "cors/data-definitions",
+      "visibility": "public",
+      "website": "https://www.cors.gmbh/bundle-data-definitions",
+      "description": "Define data object imports and exports with a GUI and re-run them as often as you like. Every part is extendable.",
+      "exclude": [
+        "running-the-tests.md",
+        "images/github_banner.png"
+      ]
+    },
+    {
+      "repo": "pimcore-drive",
+      "name": "Drive",
+      "slug": "drive",
+      "category": "commercial",
+      "composer": "cors/pimcore-drive",
+      "visibility": "private",
+      "website": "https://www.cors.gmbh/bundle-drive",
+      "description": "The Pimcore asset tree as a drive: Datahub drive API with OAuth, on-demand files and change feed, plus macOS and Windows desktop clients.",
+      "include": [
+        {
+          "from": "clients/macos/README.md",
+          "to": "clients/macos.md"
+        },
+        {
+          "from": "clients/windows/README.md",
+          "to": "clients/windows.md"
+        }
+      ]
+    },
+    {
+      "repo": "pimcore-etim",
+      "name": "ETIM",
+      "slug": "etim",
+      "category": "commercial",
+      "composer": "cors/pimcore-etim",
+      "visibility": "private",
+      "website": "https://www.cors.gmbh/bundle-etim",
+      "description": "Imports ETIM releases (classes, features, values, units) into Pimcore classification stores.",
+      "exclude": [
+        "running-the-tests.md"
+      ]
+    },
+    {
+      "repo": "pimcore-formbuilder",
+      "name": "Form Builder",
+      "slug": "formbuilder",
+      "category": "commercial",
+      "composer": "cors/pimcore-formbuilder-bundle",
+      "visibility": "private",
+      "website": "https://www.cors.gmbh/bundle-formbuilder",
+      "description": "Backend-configurable form builder: Symfony forms, constraints, multi-step wizards, Twig or headless rendering and pluggable output channels.",
+      "stripSections": [
+        "Studio frontend"
+      ]
+    },
+    {
+      "repo": "pimcore-legacy-bundles",
+      "name": "Legacy Bundles",
+      "slug": "legacy-bundles",
+      "category": "commercial",
+      "composer": "cors/pimcore-legacy-bundles",
+      "visibility": "private",
+      "website": "https://www.cors.gmbh/bundle-legacy",
+      "description": "Pimcore legacy bundles (file explorer, glossary, newsletter, static routes, output data config, XLIFF and more) migrated to the Pimcore Studio UI.",
+      "include": [
+        {
+          "from": "bundles/OutputDataConfigToolkitBundle/README.md",
+          "to": "output-data-config-toolkit.md"
+        }
+      ]
+    },
+    {
+      "repo": "pimcore-sso",
+      "name": "SSO",
+      "slug": "sso",
+      "category": "commercial",
+      "composer": "cors/pimcore-sso",
+      "visibility": "private",
+      "website": "https://www.cors.gmbh/bundle-sso",
+      "description": "Single sign-on for the Pimcore Studio login with SAML and OIDC side by side, including role and permission mapping."
+    },
+    {
+      "repo": "pimcore-adminer",
+      "name": "Adminer",
+      "slug": "adminer",
+      "category": "open-source",
+      "composer": "cors/adminer",
+      "visibility": "public",
+      "website": "https://www.cors.gmbh/bundle-adminer",
+      "description": "Brings Adminer into Pimcore Studio."
+    },
+    {
+      "repo": "pimcore-cdn",
+      "name": "CDN",
+      "slug": "cdn",
+      "category": "open-source",
+      "composer": "cors/pimcore-cdn",
+      "visibility": "public",
+      "website": "https://www.cors.gmbh/bundle-cdn",
+      "description": "CDN providers for Pimcore's built-in CDN integration: Cloudflare, Google Cloud CDN, AWS CloudFront and Azure Front Door."
+    },
+    {
+      "repo": "pimcore-document-auth",
+      "name": "Document Auth",
+      "slug": "document-auth",
+      "category": "open-source",
+      "composer": "cors/document-auth",
+      "visibility": "public",
+      "website": "https://www.cors.gmbh/bundle-document-auth",
+      "description": "Configurable basic auth for Pimcore documents."
+    },
+    {
+      "repo": "pimcore-prometheus",
+      "name": "Prometheus",
+      "slug": "prometheus",
+      "category": "open-source",
+      "composer": "cors/prometheus",
+      "visibility": "public",
+      "description": "Exposes Pimcore metrics to Prometheus."
+    },
+    {
+      "repo": "pimcore-webcare",
+      "name": "WebCare",
+      "slug": "webcare",
+      "category": "open-source",
+      "composer": "cors/web-care",
+      "visibility": "public",
+      "website": "https://www.cors.gmbh/bundle-webcare",
+      "description": "Integration of the DataReporter WebCare cookie banner into Pimcore."
+    },
+    {
+      "repo": "pimcore-db-studio",
+      "name": "DB Studio",
+      "slug": "db-studio",
+      "category": "open-source",
+      "composer": "cors/pimcore-db-studio",
+      "visibility": "private",
+      "description": "Database management inside Pimcore Studio: browse tables, run SQL, export and import, with per-user permissions and an audit log."
+    }
+  ]
+}
