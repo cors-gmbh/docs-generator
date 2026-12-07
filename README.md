@@ -81,12 +81,12 @@ Requires Node 22 and an authenticated [`gh`](https://cli.github.com) with read a
 
 ```bash
 npm ci
-npm run collect                 # clones into tmp/ and writes docs/
-npm run build                   # static site in build/
+npm run build                   # collect (clone into tmp/, write docs/) + static site in build/
 npm run serve                   # http://localhost:3000
 ```
 
-- `npm run collect -- --skip-fetch` reuses the clones in `tmp/`.
+- `npm run build:site` only rebuilds the site from the existing `docs/`, without collecting again.
+- `npm run collect` only collects; `npm run collect -- --skip-fetch` reuses the clones in `tmp/`.
 - `npm run collect -- --only drive,etim` collects only some bundles (the sidebar and homepage adapt).
 - `npm start` runs the dev server with hot reload.
 - `npm run deploy:dry-run` validates the wrangler configuration without deploying.
@@ -102,7 +102,7 @@ deploys on every push to `main`. Settings under *Workers & Pages â†’ cors-docs â
 | Setting | Value |
 | --- | --- |
 | Git repository | `cors-gmbh/docs-generator`, branch `main` |
-| Build command | `npm run build:ci` (collect + Docusaurus build; Workers Builds runs `npm ci` before it) |
+| Build command | `npm run build` (collect + Docusaurus build; Workers Builds runs `npm ci` before it). `npm run build:ci` is an alias. |
 | Deploy command | `npx wrangler deploy` |
 | Root directory | `/` |
 | Build variable (secret) | `DOCS_GENERATOR_ACCESS_TOKEN`: GitHub token (fine-grained: *Contents: read* on all bundle repositories) used to clone them, including the private ones |
